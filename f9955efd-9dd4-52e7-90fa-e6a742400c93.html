@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marché de Noël MM2 Shop FR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg-top: #173a22;
+    --bg-bottom: #050d1a;
+    --gold: #f0c35a;
+    --red: #cc3f3c;
+    --green: #2e6a3e;
+    --white: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    min-height: 100%;
+    background: radial-gradient(ellipse at top, var(--bg-top) 0%, var(--bg-bottom) 70%) fixed;
+    color: var(--white);
+    font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+  }
+  [hidden] { display: none !important; }
+
+  /* Flocons */
+  .snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .flake {
+    position: absolute;
+    top: -10px;
+    color: rgba(255, 255, 255, 0.85);
+    user-select: none;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+  .flake svg { display: block; }
+  @keyframes fall {
+    0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+    50%  { transform: translate3d(var(--drift), 55vh, 0) rotate(180deg); }
+    100% { transform: translate3d(calc(var(--drift) * -0.5), 110vh, 0) rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flake { animation-duration: 0s !important; display: none; }
+  }
+
+  /* Barre du haut (connecté) */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    height: calc(56px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 16px 0;
+    background: rgba(5, 13, 26, 0.6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .topbar .user {
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .logout {
+    flex-shrink: 0;
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .logout:active { transform: scale(0.97); }
+
+  /* Page principale */
+  .page {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 96px 24px 56px;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 18px;
+  }
+  .icons svg { width: 44px; height: 44px; }
+  .icons .tree { stroke: #3f9a52; }
+  .icons .gift { stroke: var(--gold); }
+  .kicker {
+    font-family: "Mountains of Christmas", "Georgia", serif;
+    color: var(--gold);
+    font-size: 1.35rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+    text-align: center;
+  }
+  h1 {
+    font-family: "Mountains of Christmas", "Georgia", serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 13vw, 3.8rem);
+    line-height: 1.05;
+    text-align: center;
+    margin: 0 0 72px;
+  }
+  h1 .accent { color: var(--red); }
+  .buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 84px;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--white);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(0.98); filter: brightness(0.92); }
+  .btn svg { width: 26px; height: 26px; flex-shrink: 0; }
+  .btn-red { background: var(--red); }
+  .btn-outline { background: transparent; border-color: var(--gold); color: var(--gold); }
+
+  /* Écran de connexion */
+  .auth {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .auth .kicker { margin-bottom: 4px; }
+  .auth h1 { margin-bottom: 36px; font-size: clamp(2.2rem, 11vw, 3rem); }
+  .card {
+    width: 100%;
+    max-width: 380px;
+    padding: 24px;
+    border-radius: 24px;
+    background: rgba(5, 13, 26, 0.75);
+    border: 1px solid rgba(240, 195, 90, 0.4);
+  }
+  .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+  .tab {
+    flex: 1;
+    padding: 12px 8px;
+    border-radius: 999px;
+    border: 2px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .tab.active { background: var(--gold); color: #1a1a1a; }
+  form { display: flex; flex-direction: column; gap: 14px; }
+  label { font-weight: 800; font-size: 0.9rem; color: var(--gold); margin-bottom: -6px; }
+  input, textarea {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+    border-radius: 16px;
+    border: 2px solid rgba(240, 195, 90, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 1.05rem;
+    outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--gold); }
+  .submit {
+    margin-top: 6px;
+    height: 58px;
+    border: none;
+    border-radius: 999px;
+    background: var(--green);
+    color: var(--white);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .submit:active { transform: scale(0.98); }
+  .error {
+    min-height: 1.2em;
+    margin: 4px 0 0;
+    color: #ff8a80;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  /* Chat */
+  .chat {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    background: radial-gradient(ellipse at top, var(--bg-top) 0%, var(--bg-bottom) 70%);
+  }
+  .chat-inner {
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .chat-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(240, 195, 90, 0.3);
+    background: rgba(5, 13, 26, 0.6);
+  }
+  .back {
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .chat-title {
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 1.05rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chat-status {
+    padding: 8px 16px 0;
+    min-height: 1.4em;
+    color: #ff8a80;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-align: center;
+  }
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .msg {
+    max-width: 78%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 1rem;
+    line-height: 1.35;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+  }
+  .msg.mine {
+    align-self: flex-end;
+    background: var(--gold);
+    color: #1a1a1a;
+    border-bottom-right-radius: 6px;
+  }
+  .msg.theirs {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.1);
+    border-bottom-left-radius: 6px;
+  }
+  .msg .who {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    opacity: 0.75;
+    margin-bottom: 2px;
+  }
+  .empty {
+    margin: auto;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    padding: 20px;
+  }
+  .thread {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .thread button {
+    width: 100%;
+    min-height: 56px;
+    border-radius: 16px;
+    border: 2px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .composer {
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(240, 195, 90, 0.3);
+    background: rgba(5, 13, 26, 0.6);
+  }
+  .composer input {
+    flex: 1;
+    height: 50px;
+  }
+  .send {
+    flex-shrink: 0;
+    height: 50px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 999px;
+    background: var(--green);
+    color: var(--white);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .send:disabled { opacity: 0.5; }
+
+  /* Mes armes */
+  .weapons {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    justify-content: center;
+    background: radial-gradient(ellipse at top, var(--bg-top) 0%, var(--bg-bottom) 70%);
+  }
+  .weapon-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(240, 195, 90, 0.3);
+  }
+  .weapon-admin input[type="file"] { height: auto; padding: 10px; font-size: 0.9rem; }
+  .weapon-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 16px 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-content: start;
+  }
+  .weapon-list .empty { grid-column: 1 / -1; }
+  .weapon {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(240, 195, 90, 0.3);
+    border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .weapon img {
+    width: 100%;
+    max-width: 140px;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.25);
+  }
+  .weapon .wname { font-weight: 800; font-size: 0.8rem; word-break: break-word; }
+  #bulkNames { height: 110px; padding: 12px 16px; resize: vertical; }
+  .weapon .wprice { color: var(--gold); font-size: 0.85rem; font-weight: 800; }
+  .weapon .wdel {
+    background: transparent;
+    border: 1px solid #ff8a80;
+    color: #ff8a80;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .counter { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+  .cbtn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 999px;
+    border: 2px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .cbtn:active { transform: scale(0.95); }
+  .cval { min-width: 1.5em; text-align: center; font-weight: 800; font-size: 1rem; }
+
+  .seller-bar {
+    padding: 12px 16px 0;
+    border-top: 1px solid rgba(240, 195, 90, 0.3);
+    background: rgba(5, 13, 26, 0.6);
+  }
+  .sellerBtn {
+    width: 100%;
+    min-height: 56px;
+    border: none;
+    border-radius: 999px;
+    background: var(--green);
+    color: var(--white);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1.05rem;
+    cursor: pointer;
+  }
+  .sellerBtn:disabled { opacity: 0.6; }
+  .seller-bar .error { margin-top: 6px; }
+
+  .search-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 999px;
+    border: 2px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .search-row { padding: 12px 16px 0; }
+  .search-row input { width: 100%; }
+
+  @media (min-width: 600px) {
+    .btn { font-size: 1.35rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<!-- Écran de connexion / création de compte -->
+<section class="auth" id="auth">
+  <p class="kicker">Marché de Noël</p>
+  <h1>Marché <span class="accent">MM2</span><br>Shop FR</h1>
+
+  <div class="card">
+    <div class="tabs">
+      <button type="button" class="tab active" data-mode="login">Se connecter</button>
+      <button type="button" class="tab" data-mode="signup">Créer un compte</button>
+    </div>
+
+    <form id="authForm" autocomplete="on">
+      <label for="username">Nom d'utilisateur</label>
+      <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="20">
+
+      <label for="password">Mot de passe</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required minlength="4" maxlength="100">
+
+      <p class="error" id="error" role="alert"></p>
+      <button type="submit" class="submit" id="submitBtn">Se connecter</button>
+    </form>
+  </div>
+</section>
+
+<!-- Application (visible une fois connecté) -->
+<div id="app" hidden>
+  <header class="topbar">
+    <span class="user" id="userName"></span>
+    <button type="button" class="logout" id="logoutBtn">Se déconnecter</button>
+  </header>
+
+  <main class="page">
+    <div class="icons" aria-hidden="true">
+      <svg class="tree" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M12 2 L19 11 H15 L20 18 H4 L9 11 H5 Z"/>
+        <path d="M12 18 V22"/>
+      </svg>
+      <svg class="gift" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="3" y="8" width="18" height="4" rx="1"/>
+        <path d="M5 12 V20 H19 V12"/>
+        <path d="M12 8 V20"/>
+        <path d="M12 8 C10 4 7 4 7 6 C7 7.5 10 8 12 8 C14 8 17 7.5 17 6 C17 4 14 4 12 8 Z"/>
+      </svg>
+      <svg class="tree" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M12 2 L19 11 H15 L20 18 H4 L9 11 H5 Z"/>
+        <path d="M12 18 V22"/>
+      </svg>
+    </div>
+
+    <p class="kicker">Marché de Noël</p>
+    <h1>Marché <span class="accent">MM2</span><br>Shop FR</h1>
+
+    <nav class="buttons">
+      <button type="button" class="btn btn-red" id="weaponsBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.5 17.5 3 6V3h3l11.5 11.5"/>
+          <path d="M13 19l6-6"/>
+          <path d="M16 16l4 4"/>
+          <path d="M19 21l2-2"/>
+          <path d="M9.5 6.5 21 18v3h-3L6.5 9.5"/>
+        </svg>
+        Mes armes
+      </button>
+
+      <button type="button" class="btn btn-outline" id="contactBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1.1-4.6A8.4 8.4 0 1 1 21 11.5z"/>
+        </svg>
+        Contacter le vendeur
+      </button>
+    </nav>
+  </main>
+</div>
+
+<!-- Mes armes -->
+<section class="weapons" id="weapons" hidden>
+  <div class="chat-inner">
+    <div class="chat-head">
+      <button type="button" class="back" id="weaponsBack">← Retour</button>
+      <span class="chat-title">Mes armes</span>
+      <button type="button" class="search-btn" id="weaponsSearchBtn" aria-label="Rechercher">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+    </div>
+    <div class="seller-bar" id="sellerBar" hidden>
+      <button type="button" class="sellerBtn" id="sellerBtn">Parler au vendeur</button>
+      <p class="error" id="sellerStatus" role="status"></p>
+    </div>
+    <div class="search-row" id="weaponSearchRow" hidden>
+      <input id="weaponSearchInput" type="search" placeholder="Rechercher une arme..." autocomplete="off">
+    </div>
+    <div class="weapon-list" id="weaponsList"></div>
+  </div>
+</section>
+
+<!-- Chat -->
+<section class="chat" id="chat" hidden>
+  <div class="chat-inner">
+    <div class="chat-head">
+      <button type="button" class="back" id="backBtn">← Retour</button>
+      <span class="chat-title" id="chatTitle"></span>
+    </div>
+    <div class="chat-status" id="chatStatus"></div>
+    <div class="messages" id="messages"></div>
+    <form class="composer" id="composer" hidden>
+      <input id="messageInput" type="text" maxlength="500" placeholder="Écris ton message..." autocomplete="off">
+      <button type="submit" class="send" id="sendBtn">Envoyer</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  /* ---------- Flocons ---------- */
+  (function () {
+    const container = document.getElementById('snow');
+    const FLAKE_COUNT = 18;
+    const arm = 'M12 2V22M12 5.5l-2-2M12 5.5l2-2M12 9l-2.5-2.5M12 9l2.5-2.5M12 15l-2.5 2.5M12 15l2.5 2.5M12 18.5l-2-2M12 18.5l2-2';
+    let flakeParts = '';
+    for (let k = 0; k < 6; k++) {
+      flakeParts += '<g transform="rotate(' + (k * 60) + ' 12 12)"><path d="' + arm + '"/></g>';
+    }
+    const flakeSVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">' + flakeParts + '</svg>';
+
+    function rand(min, max) { return Math.random() * (max - min) + min; }
+
+    for (let i = 0; i < FLAKE_COUNT; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'flake';
+      flake.innerHTML = flakeSVG;
+      const size = rand(0.6, 1.5);
+      const duration = rand(14, 26);
+      const delay = rand(-duration, 0);
+      flake.style.left = rand(0, 100) + 'vw';
+      flake.style.opacity = rand(0.4, 0.95).toFixed(2);
+      flake.style.transform = 'scale(' + size.toFixed(2) + ')';
+      flake.style.animationDuration = duration.toFixed(1) + 's';
+      flake.style.animationDelay = delay.toFixed(1) + 's';
+      flake.style.setProperty('--drift', rand(-60, 60).toFixed(0) + 'px');
+      container.appendChild(flake);
+    }
+  })();
+
+  /* ---------- Configuration ---------- */
+  // Pseudo du compte vendeur (à remplacer par le vrai pseudo).
+  const SELLER_NAME = 'vendeur';
+
+  /* ---------- Comptes (stockés dans le navigateur) ---------- */
+  const USERS_KEY = 'mm2_users';
+  const SESSION_KEY = 'mm2_session';
+
+  const authEl = document.getElementById('auth');
+  const appEl = document.getElementById('app');
+  const form = document.getElementById('authForm');
+  const usernameInput = document.getElementById('username');
+  const passwordInput = document.getElementById('password');
+  const errorEl = document.getElementById('error');
+  const submitBtn = document.getElementById('submitBtn');
+  const tabs = document.querySelectorAll('.tab');
+  let mode = 'login';
+  let currentUser = null; // { key, name }
+
+  function getUsers() {
+    // Compte vendeur fixe : existe sur tous les appareils, mot de passe requis.
+    const SEED = {
+      vendeur: {
+        name: 'vendeur',
+        salt: 'bab628344e7cae0ccf8268d3c537a4da',
+        hash: 'caa09eef984cacea5524e486b4e166e88cca3b16e01482f0a566db6b44e32ab9'
+      }
+    };
+    let stored = {};
+    try { stored = JSON.parse(localStorage.getItem(USERS_KEY)) || {}; }
+    catch (e) { stored = {}; }
+    return Object.assign({}, stored, SEED);
+  }
+  function saveUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
+
+  function toHex(buffer) {
+    return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  async function hashPassword(password, salt) {
+    const data = new TextEncoder().encode(salt + ':' + password);
+    return toHex(await crypto.subtle.digest('SHA-256', data));
+  }
+  function newSalt() {
+    return toHex(crypto.getRandomValues(new Uint8Array(16)));
+  }
+
+  function showError(msg) { errorEl.textContent = msg; }
+
+  function setMode(newMode) {
+    mode = newMode;
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
+    submitBtn.textContent = mode === 'login' ? 'Se connecter' : 'Créer le compte';
+    passwordInput.autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+    showError('');
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => setMode(t.dataset.mode)));
+
+  function showApp(name) {
+    currentUser = { key: name.toLowerCase(), name: name };
+    document.getElementById('userName').textContent = name;
+    authEl.hidden = true;
+    appEl.hidden = false;
+    form.reset();
+    showError('');
+  }
+
+  function showAuth() {
+    currentUser = null;
+    closeChat();
+    appEl.hidden = true;
+    authEl.hidden = false;
+    setMode('login');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!/^[A-Za-z0-9_.-]{3,20}$/.test(username)) {
+      showError('Pseudo : 3 à 20 caractères (lettres, chiffres, _ . -).');
+      return;
+    }
+    if (password.length < 4) {
+      showError('Le mot de passe doit faire au moins 4 caractères.');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    try {
+      const users = getUsers();
+      const key = username.toLowerCase();
+
+      if (mode === 'signup') {
+        if (users[key]) {
+          showError('Ce pseudo existe déjà.');
+          return;
+        }
+        const salt = newSalt();
+        users[key] = { name: username, salt: salt, hash: await hashPassword(password, salt) };
+        saveUsers(users);
+        localStorage.setItem(SESSION_KEY, key);
+        showApp(username);
+      } else {
+        const account = users[key];
+        if (!account) {
+          showError('Pseudo ou mot de passe incorrect.');
+          return;
+        }
+        const hash = await hashPassword(password, account.salt);
+        if (hash !== account.hash) {
+          showError('Pseudo ou mot de passe incorrect.');
+          return;
+        }
+        localStorage.setItem(SESSION_KEY, key);
+        showApp(account.name);
+      }
+    } catch (err) {
+      showError('Impossible d\'enregistrer le compte sur cet appareil.');
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    showAuth();
+  });
+
+  /* ---------- Chat (partagé via la base de données de l'artifact) ---------- */
+  const chatEl = document.getElementById('chat');
+  const chatTitle = document.getElementById('chatTitle');
+  const chatStatus = document.getElementById('chatStatus');
+  const messagesEl = document.getElementById('messages');
+  const composer = document.getElementById('composer');
+  const messageInput = document.getElementById('messageInput');
+  const sendBtn = document.getElementById('sendBtn');
+
+  let dbPromise = null;
+  let unsubscribe = null;
+  let activeThread = null; // { key, buyerName } ou null (boîte de réception du vendeur)
+
+  function getDb() {
+    if (!dbPromise) {
+      dbPromise = (async () => {
+        try {
+          if (!window.claude || !window.claude.use) return null;
+          return await window.claude.use('db');
+        } catch (e) { return null; }
+      })();
+    }
+    return dbPromise;
+  }
+
+  function setStatus(msg) { chatStatus.textContent = msg || ''; }
+
+  function clearListeners() {
+    if (unsubscribe) { try { unsubscribe(); } catch (e) {} }
+    unsubscribe = null;
+  }
+
+  function closeChat() {
+    clearListeners();
+    activeThread = null;
+    chatEl.hidden = true;
+    messagesEl.innerHTML = '';
+    messageInput.value = '';
+    setStatus('');
+  }
+
+  function isSeller() {
+    return !!currentUser && SELLER_NAME !== 'VENDEUR_A_CHANGER' &&
+      currentUser.key === SELLER_NAME.toLowerCase();
+  }
+
+  function renderMessages(docs) {
+    messagesEl.innerHTML = '';
+    if (!docs.length) {
+      const p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = 'Aucun message pour le moment.';
+      messagesEl.appendChild(p);
+      return;
+    }
+    docs.forEach(d => {
+      const data = d.data() || {};
+      const mine = currentUser && data.authorKey === currentUser.key;
+      const bubble = document.createElement('div');
+      bubble.className = 'msg ' + (mine ? 'mine' : 'theirs');
+      const who = document.createElement('span');
+      who.className = 'who';
+      who.textContent = data.author || 'Inconnu';
+      const text = document.createElement('span');
+      text.textContent = data.text || '';
+      bubble.appendChild(who);
+      bubble.appendChild(text);
+      messagesEl.appendChild(bubble);
+    });
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function renderInbox(docs) {
+    messagesEl.innerHTML = '';
+    if (!docs.length) {
+      const p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = 'Aucune conversation pour le moment.';
+      messagesEl.appendChild(p);
+      return;
+    }
+    const list = document.createElement('div');
+    list.className = 'thread';
+    docs.forEach(d => {
+      const data = d.data() || {};
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = data.buyer || d.id;
+      btn.addEventListener('click', () => openThread(d.id, data.buyer || d.id));
+      list.appendChild(btn);
+    });
+    messagesEl.appendChild(list);
+  }
+
+  async function openInbox() {
+    clearListeners();
+    activeThread = null;
+    chatTitle.textContent = 'Conversations';
+    composer.hidden = true;
+    setStatus('Chargement...');
+    messagesEl.innerHTML = '';
+    chatEl.hidden = false;
+    const db = await getDb();
+    if (!db) { setStatus('Le chat n\'est pas disponible pour le moment.'); return; }
+    unsubscribe = db.collection('chats').onSnapshot(
+      snap => { setStatus(''); renderInbox(snap.docs); },
+      () => setStatus('Impossible de charger les conversations.')
+    );
+  }
+
+  async function openThread(key, buyerName) {
+    clearListeners();
+    activeThread = { key: key, buyerName: buyerName };
+    chatTitle.textContent = isSeller() ? buyerName : 'Vendeur';
+    composer.hidden = false;
+    setStatus('Chargement...');
+    messagesEl.innerHTML = '';
+    chatEl.hidden = false;
+    const db = await getDb();
+    if (!db) { setStatus('Le chat n\'est pas disponible pour le moment.'); return; }
+    unsubscribe = db.collection('chats/' + key + '/messages').orderBy('createdAt').onSnapshot(
+      snap => { setStatus(''); renderMessages(snap.docs); },
+      () => setStatus('Impossible de charger les messages.')
+    );
+  }
+
+  document.getElementById('contactBtn').addEventListener('click', () => {
+    if (!currentUser) return;
+    if (isSeller()) openInbox();
+    else openThread(currentUser.key, currentUser.name);
+  });
+
+  document.getElementById('backBtn').addEventListener('click', () => {
+    if (isSeller() && activeThread) {
+      openInbox();
+    } else {
+      closeChat();
+    }
+  });
+
+  composer.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = messageInput.value.trim();
+    if (!text || !activeThread || !currentUser) return;
+    const db = await getDb();
+    if (!db) { setStatus('Envoi impossible pour le moment.'); return; }
+    sendBtn.disabled = true;
+    try {
+      const chatKey = activeThread.key;
+      // Un message est toujours écrit avec l'auteur courant.
+      // Le fil de l'acheteur garde le nom de l'acheteur.
+      const buyerName = isSeller() ? activeThread.buyerName : currentUser.name;
+      await db.doc('chats/' + chatKey).set({ buyer: buyerName, updatedAt: Date.now() });
+      await db.collection('chats/' + chatKey + '/messages').add({
+        author: currentUser.name,
+        authorKey: currentUser.key,
+        text: text,
+        createdAt: Date.now()
+      });
+      messageInput.value = '';
+      setStatus('');
+    } catch (err) {
+      setStatus('Message non envoyé. Réessaie.');
+    } finally {
+      sendBtn.disabled = false;
+    }
+  });
+
+  /* ---------- Démarrage ---------- */
+  function showAppFromSession() {
+    let key = null;
+    try { key = localStorage.getItem(SESSION_KEY); } catch (e) {}
+    const account = key ? getUsers()[key] : null;
+    if (account) showApp(account.name);
+    else showAuth();
+  }
+  /* ---------- Mes armes ---------- */
+  const weaponsEl = document.getElementById('weapons');
+  const weaponsList = document.getElementById('weaponsList');
+  const WEAPON_NAMES = ["Corrupt","Dartbringer","SharkSeeker","Batwing","Celestial","Chroma Emberbow","Chroma Emberscythe","Elderwood Scythe","Emberbow","Emberscythe","Gingerscope","Gingerscythe","Hallowscythe","Harvester","Icebreaker","Icecrusher","Icepiercer","Icewing","Logchopper","Nik's Scythe","Reaver","Swirly Axe","Synthwave","Traveler's Axe","Vampire's Axe","America","Blood","Cowboy","Ghost","Golden","Laser","Phaser","Prince","Shadow","Splitter","Alienbeam","Amerilaser","Australis","Bat","BattleAxe","BattleAxe II","Bauble","Bioblade","Blaster","Blizzard","Bloom","Blossom","Blue Seer","Boneblade","Borealis","Candleflame","Candy","Chill","Chroma Alienbeam","Chroma Australis","Chroma Bauble","Chroma Blizzard","Chroma Boneblade","Chroma Borealis","Chroma Candleflame","Chroma Constellation","Chroma Cookiecane","Chroma Darkbringer","Chroma Deathshard","Chroma Elderwood Blade","Chroma Evergun","Chroma Evergreen","Chroma Fang","Chroma Gingerblade","Chroma Heart Wand","Chroma Heat","Chroma Icecream","Chroma Immortal","Chroma Laser","Chroma Lightbringer","Chroma Luger","Chroma Mortal","Chroma Ornament","Chroma Raygun","Chroma Sands","Chroma Saw","Chroma Seer","Chroma Shark","Chroma Slasher","Chroma Snow Dagger","Chroma Snowcannon","Chroma Snowstorm","Chroma Sunrise","Chroma Sunset","Chroma Swirly Gun","Chroma Sweet","Chroma Tides","Chroma Traveler's Gun","Chroma Treat","Chroma Vampire's Gun","Chroma Watergun","Clockwork","Constellation","Cookieblade","Cookiecane","Darkbringer","Darkshot","Darksword","Deathshard","Eggblade","Elderwood Blade","Elderwood Revolver","Embersickle","Eternal","Eternal II","Eternal III","Eternal IV","Eternalcane","Evergun","Evergreen","Fang","Flames","Flora","Flowerwood","Flowerwood Gun","Frostbite","Frostsaber","Gemstone","Ghostblade","Ghoulish","Ginger Luger","Gingerblade","Green Luger","Hallow's Blade","Hallow's Edge","Hallowgun","Handsaw","Heart Wand","Heartblade","Heat","Ice Dragon","Ice Shard","Icebeam","Iceblaster","Icecream","Iceflake","Immortal","Jinglegun","Lightbringer","Luger","Lugercane","Makeshift","Minty","Mortal","Nebula","Nightblade","Ocean","Old Glory","Orange Seer","Ornament","Pearl","Pearlshine","Peppermint","Phantom","Pixel","Plasmabeam","Plasmablade","Prismatic","Pumpking","Purple Seer","Rainbow","Rainbow Gun","Raygun","Red Luger","Red Seer","Sakura","Sands","Saw","Seer","Shark","Slasher","Snow Dagger","Snowcannon","Snowflake","Snowstorm","Soul","Spectre","Spider","Spirit","Sugar","Sunrise","Sunset","Sweet","Swirly Blade","Swirly Gun","Tides","Traveler's Gun","Treat","Turkey","Vampire's Edge","Vampire's Gun","Virtual","Watergun","Waves","Winter's Edge","Xenoknife","Xenoshot","Xmas","Yellow Seer","Arctic","Aurora","Beachy","Blue Elite","Cavern","Cotton Candy","Darkgun","Darkknife","Elite","Emerald","Fade","Floral","Frostfade","Fusion","Ghastly","Ginger","Gingerbread","Green Elite","Heartbreak","Icecracker","Icicles","Jack","Latte","Lights","Magma","Midnight","Mummy","Overseer","Plasmite","Predator","Red Fire","Red Scratch","Ripper","Rune","Santa's Magic","Santa's Spirit","Scratch","Shiny","Silent Night","Skulls","Snakebite","Spectral","Splash","Starry","Traveler","Tree","Universe","Vampire","Viper","Watcher","Web","Wraith","8-Bit Rainbow","Aquarium","Bacon","Bats","Black","Boney","Candied","Candy Swirl","Cane","Canes","Carved","Chromatic","Coal","Cookie","Cracks","Cursed","Dungeon","Elf","Energized","Fireplace","Forest","Fragile","Frosted","Frostflame","Frosty","Galactic","Ghostfire","Ghosts","Gift Bag","Gifts","Gingercookie","Gingerheart","Gingermint","Gothic","Green Marble","Hazard","HL2","Holly","Hologram","Ice Camo","Icedriller","Igloo","Imbued","iRevolver","Krypto","Love","Marble","Meadow","Melon","Mistletoe","Molten","Monster","Moons","Nightfire","Nova","Painted","Pop Art","Portal","Potion","Pumpkin","Robot","Rose","Sharky","Snowflakes","Snowy","Space","Spearmint","Splatter","Squire","Steel","Sweater","Swirl","Treats","Tropical","Vortex","Webs","Witchbrew","Wrapped","Wraiths","Xeno","Zombie","Zombified","Adurite","Bleached","Blue","Bluesteel","Camo","Cat","Catseye","Cheesy","Circuit","Clown","Caution","Damp","Danger","Doge","Ecto","Engraved","Flowery","Fortune","Galaxy","Green","Hive","Ice","Infected","Jingle","Koi","Lava","Light","Lined","Lucky","Marina","Melted","Missing","Musical","Naughty","Neon","Nice","Number","Oily","Paper","Pattern","Peach","Pink","Pirate","Plaid","Purple","Red","Retro","Ribbon","Rustic","Sketch","Soda","Spooky","Stained","Star","Stars","Sunset","Swamp","Tiger","Toxic","Tribal","Vines","Void","Whiteout","Wolf","Wooden","8bit","Alex","Alien","Apocalypse","Aqua","Asteroid","Balloons","Bells","Big Kill","Bit","Blind","Bone","Borders","Brains","Bronze","Brown","Brush","Bubbles","Bullets","Candle","Candles","Candy Corn","Cardboard","Carrot","Carrots","Chain","Chalk","Checker","Chick","Clan","Classic Gun","Classic Knife","Clownfish","Coconut","Cold","Combat","Combat II","Copper","Corl","Crafter","Creeper","Daisy","Dark","Default Gun","Default Knife","Denis","Diamond","Dirt","Dusk","Eco","Egg","Fallout","Falls","Fissure","Flakes","Flame","Flower","Frost","Future","Geo","Gift","Gold","Grass","Gray","Grey","Grim","Harden","Hearts","Heavy","Infiltrator","Iron","Juice","Leaf","Leaves","Lightning","Lime","Links","Log","Lovely","Maroon","Matrix","Metal","Milk","Mint","Modern","Moss","News","Night","Noob","Orange","Ooze","Pea","Pizza","Present","Prism","Quartz","Rain","Reindeer","Rust","Sandy","Santa","Scarf","Sea","Shaded","Silver","Sketchy","Sky","Slime","Snow","Snowman","Speckle","Spring","Stainless","Static","Stick","Stone","Striped","Sub","Sun","Sweet","TNL","Toy","Trinity","Uzi","Valentine","Wanwood","Water","White","Winter","Wood","Xbox","Yellow","Zebra"];
+  let weaponItems = [];
+  let weaponQuery = '';
+  let weaponsUnsub = null;
+
+  function normalize(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  let memCounts = {};
+
+  function getCounts() {
+    let stored = {};
+    try { stored = JSON.parse(localStorage.getItem('mm2_counts')) || {}; }
+    catch (e) { stored = {}; }
+    return Object.assign({}, stored, memCounts);
+  }
+
+  function changeCount(key, delta) {
+    const counts = getCounts();
+    const next = Math.max(0, Math.min(5, (counts[key] || 0) + delta));
+    counts[key] = next;
+    memCounts[key] = next;
+    try { localStorage.setItem('mm2_counts', JSON.stringify(counts)); } catch (e) {}
+    return next;
+  }
+
+  function buildWeaponMessage() {
+    const counts = getCounts();
+    const lookup = {};
+    WEAPON_NAMES.forEach(n => { lookup[normalize(n)] = n; });
+    weaponItems.forEach(w => { if (w.name) lookup[normalize(w.name)] = w.name; });
+    const parts = Object.keys(counts)
+      .filter(k => counts[k] > 0)
+      .map(k => (lookup[k] || k) + ' x' + counts[k]);
+    if (!parts.length) return '';
+    return 'Je veux : ' + parts.join(', ');
+  }
+
+  function updateSellerBar() {
+    const hasAny = Object.values(getCounts()).some(v => v > 0);
+    document.getElementById('sellerBar').hidden = !hasAny || isSeller();
+  }
+
+  async function sendWeaponsToSeller() {
+    if (!currentUser || isSeller()) return;
+    const text = buildWeaponMessage();
+    if (!text) return;
+    const btn = document.getElementById('sellerBtn');
+    const st = document.getElementById('sellerStatus');
+    const db = await getDb();
+    if (!db) { st.textContent = 'Envoi impossible pour le moment.'; return; }
+    btn.disabled = true;
+    try {
+      const key = currentUser.key;
+      await db.doc('chats/' + key).set({ buyer: currentUser.name, updatedAt: Date.now() });
+      await db.collection('chats/' + key + '/messages').add({
+        author: currentUser.name,
+        authorKey: currentUser.key,
+        text: text,
+        createdAt: Date.now()
+      });
+      st.textContent = '';
+      closeWeapons();
+      openThread(currentUser.key, currentUser.name);
+    } catch (e) {
+      st.textContent = 'Envoi impossible. Réessaie.';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function renderWeapons() {
+    const seen = new Set();
+    let items = [];
+    weaponItems.concat(WEAPON_NAMES.map(n => ({ id: '', name: n }))).forEach(w => {
+      const k = normalize(w.name);
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      items.push(w);
+    });
+    items.sort((a, b) => normalize(a.name).localeCompare(normalize(b.name), 'fr'));
+    const q = normalize(weaponQuery.trim());
+    if (q) { items = items.filter(w => normalize(w.name).includes(q)); }
+    weaponsList.innerHTML = '';
+    if (!items.length) {
+      const p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = weaponItems.length ? 'Aucune arme trouvée.' : 'Aucune arme pour le moment.';
+      weaponsList.appendChild(p);
+      return;
+    }
+    items.forEach(w => {
+      const card = document.createElement('div');
+      card.className = 'weapon';
+      if (typeof w.photo === 'string' && w.photo.startsWith('data:image/')) {
+        const img = document.createElement('img');
+        img.src = w.photo;
+        img.alt = '';
+        card.appendChild(img);
+      }
+      const name = document.createElement('span');
+      name.className = 'wname';
+      name.textContent = w.name || 'Sans nom';
+      card.appendChild(name);
+      if (w.price) {
+        const price = document.createElement('span');
+        price.className = 'wprice';
+        price.textContent = w.price;
+        card.appendChild(price);
+      }
+      const key = normalize(w.name);
+      const counter = document.createElement('div');
+      counter.className = 'counter';
+      const minus = document.createElement('button');
+      minus.type = 'button';
+      minus.className = 'cbtn';
+      minus.textContent = '−';
+      const value = document.createElement('span');
+      value.className = 'cval';
+      value.textContent = getCounts()[key] || 0;
+      const plus = document.createElement('button');
+      plus.type = 'button';
+      plus.className = 'cbtn';
+      plus.textContent = '+';
+      minus.addEventListener('click', () => { value.textContent = changeCount(key, -1); updateSellerBar(); });
+      plus.addEventListener('click', () => { value.textContent = changeCount(key, 1); updateSellerBar(); });
+      counter.append(minus, value, plus);
+      card.appendChild(counter);
+      if (isSeller() && w.id) {
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'wdel';
+        del.textContent = 'Supprimer';
+        del.addEventListener('click', () => deleteWeapon(w.id));
+        card.appendChild(del);
+      }
+      weaponsList.appendChild(card);
+    });
+  }
+
+  async function openWeapons() {
+    weaponsEl.hidden = false;
+    updateSellerBar();
+    weaponsList.innerHTML = '';
+    const db = await getDb();
+    if (!db) { weaponsList.textContent = 'Liste indisponible pour le moment.'; return; }
+    if (weaponsUnsub) { try { weaponsUnsub(); } catch (e) {} }
+    weaponsUnsub = db.collection('weapons').onSnapshot(
+      snap => {
+        weaponItems = snap.docs.map(d => Object.assign({ id: d.id }, d.data() || {}));
+        weaponItems.sort((a, b) => normalize(a.name).localeCompare(normalize(b.name), 'fr'));
+        renderWeapons();
+      },
+      () => { weaponsList.textContent = 'Impossible de charger la liste.'; }
+    );
+  }
+
+  function closeWeapons() {
+    if (weaponsUnsub) { try { weaponsUnsub(); } catch (e) {} }
+    weaponsUnsub = null;
+    weaponsEl.hidden = true;
+  }
+
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const max = 240;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL('image/jpeg', 0.75));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('image')); };
+      img.src = url;
+    });
+  }
+
+  async function deleteWeapon(id) {
+    if (!isSeller()) return;
+    const db = await getDb();
+    if (!db) return;
+    try { await db.collection('weapons').doc(id).delete(); }
+    catch (e) { /* suppression ignorée en cas d'erreur */ }
+  }
+
+  document.getElementById('weaponsBtn').addEventListener('click', openWeapons);
+  document.getElementById('weaponsBack').addEventListener('click', closeWeapons);
+  document.getElementById('sellerBtn').addEventListener('click', sendWeaponsToSeller);
+
+  const weaponSearchRow = document.getElementById('weaponSearchRow');
+  const weaponSearchInput = document.getElementById('weaponSearchInput');
+  document.getElementById('weaponsSearchBtn').addEventListener('click', () => {
+    weaponSearchRow.hidden = !weaponSearchRow.hidden;
+    if (!weaponSearchRow.hidden) {
+      weaponSearchInput.focus();
+    } else {
+      weaponSearchInput.value = '';
+      weaponQuery = '';
+      renderWeapons();
+    }
+  });
+  weaponSearchInput.addEventListener('input', () => {
+    weaponQuery = weaponSearchInput.value;
+    renderWeapons();
+  });
+
+
+
+  showAppFromSession();
+</script>
+
+</body>
+</html>
